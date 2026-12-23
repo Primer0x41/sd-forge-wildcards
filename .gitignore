@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+COLLECTED_PREVIEWS/
+wildcards/*
+!wildcards/.gitkeep
+cards/*
+!cards/.gitkeep
+desktop.ini
+Thumbs.db
+.DS_Store
