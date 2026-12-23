@@ -62,20 +62,6 @@ def _format_status(message: str, is_error: bool = False) -> str:
     return f"{prefix}{message}"
 
 
-def _format_sample_summary(info: dict[str, Any], max_chars: int = 120) -> str:
-    count = int(info.get("entry_count", 0))
-    samples = info.get("sample_entries") or []
-    if count <= 0:
-        return "0 entries"
-    label = "1 entry" if count == 1 else f"{count} entries"
-    if not samples:
-        return label
-    joined = " | ".join(samples[:3])
-    if len(joined) > max_chars:
-        joined = joined[: max_chars - 1].rstrip() + "…"
-    return f"{label} — {joined}"
-
-
 def collect_wildcard_branches(wild_paths: list[str] | None = None) -> list[str]:
     if wild_paths is None:
         wild_paths = collect_gallery_cards()
@@ -239,13 +225,11 @@ class SdForgeWildcardsCards(ExtraNetworksPage):
         leaf_name, category = split_wildcard_path(wild_path)
         display_name = leaf_name.replace("_", " ").upper()
 
-        info = wildcard_manager.get_wildcard_info(wild_path, sample_limit=3)
+        info = wildcard_manager.get_wildcard_info(wild_path, sample_limit=0)
         mtime = int(info.get("mtime") or 0)
         ctime = int(info.get("ctime") or 0)
 
-        description = self.find_description(virtual_file_base)
-        if not description:
-            description = _format_sample_summary(info)
+        description = self.find_description(virtual_file_base) or ""
 
         prompt = f"__{wild_path}__"
         card_hash = hashlib.sha256(f"sd-forge-wildcards:{wild_path}".encode("utf-8")).hexdigest()[:10]

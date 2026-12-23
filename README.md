@@ -8,7 +8,7 @@
 
 ## Key Features
 
-- **Visual Card Browser:** Adds a **Wildcards** tab under Extra Networks with folder and tree views, entry summaries on cards, click-to-insert tags, and built-in metadata and thumbnail editing.
+- **Visual Card Browser:** Adds a **Wildcards** tab under Extra Networks with folder and tree views, click-to-insert tags, and built-in metadata and thumbnail editing.
 - **Dynamic Prompt Engine:** Expands `__wildcard__` tags, `{a|b}` variants, weighted options, multi-pick and range sampling, folder globs (`__folder/*__`), and reusable `${var=...}` variables across positive, negative, and Hires Fix prompts.
 - **Consistent & Reproducible:** Ties prompt rolls to your seed, keeps Hires Fix prompts in sync, and saves the original wildcard template in image metadata.
 - **Flexible Wildcard Library:** Loads `.txt` and `.yaml` / `.yml` files, picks up edits automatically without restarting, and supports extra wildcard directories in **Settings → SD Forge Wildcards**.
